@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      width: 240px;
+      margin: 0;
+      padding: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      font-size: 13px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: #1e293b;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .modes {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 6px 8px;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #cbd5e1;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .mode-btn.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+    .delay-box {
+      padding: 8px 10px;
+      background: #1e293b;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .delay-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .delay-val {
+      font-weight: 600;
+      color: #60a5fa;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+    .hint {
+      font-size: 11px;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 8px;
+    }
+    kbd {
+      background: #334155;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #e2e8f0;
+    }
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #16a34a;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="title">Auto-Pause YouTube</span>
+  </div>
+
+  <label class="row" style="cursor: pointer;">
+    <span>Extension active</span>
+    <input type="checkbox" id="toggle-enabled" />
+  </label>
+
+  <div style="margin-bottom: 6px; color: #94a3b8; font-size: 12px;">Action quand le micro s'active :</div>
+  <div class="modes">
+    <button id="mode-pause" class="mode-btn" type="button">Pause</button>
+    <button id="mode-mute" class="mode-btn" type="button">Mute</button>
+  </div>
+
+  <div class="delay-box">
+    <div class="delay-header">
+      <span>Délai avant reprise</span>
+      <span id="delay-value" class="delay-val">1,0 s</span>
+    </div>
+    <input type="range" id="resume-delay" min="0" max="5000" step="500" value="1000" />
+  </div>
+
+  <div class="hint">
+    Raccourci : <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
