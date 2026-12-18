@@ -3,6 +3,7 @@ const btnPause = document.getElementById("mode-pause");
 const btnMute = document.getElementById("mode-mute");
 const delaySlider = document.getElementById("resume-delay");
 const delayValue = document.getElementById("delay-value");
+const btnRestore = document.getElementById("btn-restore");
 
 function renderMode(mode) {
   btnPause.classList.toggle("active", mode === "pause");
@@ -42,4 +43,14 @@ delaySlider.addEventListener("input", () => {
   const ms = Number(delaySlider.value);
   renderDelay(ms);
   chrome.storage.local.set({ resumeDelay: ms });
+});
+
+btnRestore.addEventListener("click", () => {
+  chrome.runtime.sendMessage({ type: "FORCE_RESTORE" }, () => {
+    const original = btnRestore.textContent;
+    btnRestore.textContent = "Son réactivé ✓";
+    setTimeout(() => {
+      btnRestore.textContent = original;
+    }, 1200);
+  });
 });

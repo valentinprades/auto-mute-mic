@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Auto-Pause YouTube au Micro",
-  "version": "1.2",
-  "description": "Met en pause ou en sourdine les onglets YouTube lorsque le micro est utilisé, avec délai de reprise configurable.",
+  "name": "Auto Mute Mic",
+  "version": "1.5",
+  "description": "Met en pause ou en sourdine tous les onglets audio/vidéo (YouTube, Spotify, Twitch, etc.) lorsque le micro est utilisé.",
   "permissions": [
     "tabs",
     "scripting",
@@ -11,12 +11,22 @@
   "host_permissions": [
     "<all_urls>"
   ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "background": {
     "service_worker": "background.js"
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Auto-Pause YouTube au Micro"
+    "default_title": "Auto Mute Mic",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
   "commands": {
     "toggle-enabled": {
@@ -24,7 +34,7 @@
         "default": "Alt+Shift+M",
         "mac": "Alt+Shift+M"
       },
-      "description": "Activer / Désactiver l'extension"
+      "description": "Activer / Désactiver Auto Mute Mic"
     }
   },
   "content_scripts": [
